@@ -1,0 +1,15 @@
+{
+  "name": "attari-behesht-reel-studio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "render": "remotion render src/index.jsx AttariReel out/attari-behesht-demo.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.329",
+    "@remotion/google-fonts": "4.0.329",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.329"
+  }
+}
