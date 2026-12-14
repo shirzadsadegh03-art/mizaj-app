@@ -1,11 +1,13 @@
 import React from "react";
+import {loadFont} from "@remotion/google-fonts/NotoSansArabic";
+const {fontFamily: persianFont} = loadFont();
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from "remotion";
 
 const cream="#F4F0E6", olive="#273B2E", gold="#B89A61";
-const rtl={direction:"rtl",fontFamily:"'Noto Sans Arabic', sans-serif",textAlign:"right"};
+const rtl={direction:"rtl",fontFamily:persianFont,textAlign:"right"};
 const Leaf=({x,y,rotate,scale=1,opacity=1})=><g transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`} opacity={opacity}><path d="M0 0 C-90 -95 -78 -190 8 -220 C90 -145 82 -55 0 0Z" fill="#75866A"/><path d="M0 0 Q0 -105 8 -220" stroke="#D8D8B9" strokeWidth="4" fill="none"/></g>;
 export const AttariReel=()=>{
- const f=useCurrentFrame(),{fps}=useVideoConfig();
+ const f=useCurrentFrame();
  const fade=interpolate(f,[0,24,420,449],[0,1,1,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
  const drift=interpolate(f,[0,450],[0,34]);
  const scene=f<105?0:f<225?1:f<345?2:3;
